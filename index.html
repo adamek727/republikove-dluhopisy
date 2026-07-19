@@ -1,0 +1,970 @@
+<!DOCTYPE html>
+<html lang="cs" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dluhopis Republiky — průvodce & investiční kalkulačka</title>
+<meta name="description" content="Nezávislý průvodce státními spořicími dluhopisy (Dluhopis Republiky): typy, jak je koupit a jak s nimi zacházet, plus pokročilá kalkulačka dlouhodobého investování s reálnou inflací ČSÚ.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f3f0e6; --surface:#fbfaf4; --surface-2:#ece5d5; --surface-3:#e3dbc7;
+  --ink:#181b21; --ink-soft:#5b5e67; --ink-faint:#8a8c93;
+  --line:#d8d0be; --line-strong:#c3b99f;
+  --blue:#123a7a; --blue-soft:#2f5aa8; --blue-wash:#e5ebf5;
+  --red:#b0321d; --red-wash:#f5e4df;
+  --green:#1c6b4c; --green-wash:#e0ede6;
+  --gold:#9a6c14;
+  --shadow:0 1px 2px rgba(30,26,15,.06),0 8px 30px rgba(30,26,15,.06);
+  --font-display:'Fraunces',Georgia,'Times New Roman',serif;
+  --font-body:'IBM Plex Sans',system-ui,-apple-system,sans-serif;
+  --font-mono:'IBM Plex Mono','SFMono-Regular',Menlo,monospace;
+}
+[data-theme="dark"]{
+  --paper:#0c0e13; --surface:#13161d; --surface-2:#191d26; --surface-3:#222736;
+  --ink:#ece6d6; --ink-soft:#9aa0ac; --ink-faint:#6c7280;
+  --line:#272c37; --line-strong:#39404e;
+  --blue:#7699e8; --blue-soft:#6e93e6; --blue-wash:#182338;
+  --red:#ff6f57; --red-wash:#331c1a;
+  --green:#4fd0a0; --green-wash:#132a24;
+  --gold:#d8a94b;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 12px 40px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:var(--font-body); font-size:16px; line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  background-image:
+    radial-gradient(circle at 12% -5%, color-mix(in srgb,var(--blue) 8%, transparent), transparent 42%),
+    radial-gradient(circle at 92% 3%, color-mix(in srgb,var(--red) 6%, transparent), transparent 40%);
+}
+h1,h2,h3,h4{font-family:var(--font-display); font-weight:600; line-height:1.12; letter-spacing:-.01em; margin:0}
+a{color:var(--blue-soft); text-decoration:none}
+a:hover{text-decoration:underline}
+.mono{font-family:var(--font-mono); font-variant-numeric:tabular-nums}
+.wrap{max-width:1180px; margin:0 auto; padding:0 24px}
+
+/* tricolor hairline */
+.flagline{height:3px; background:linear-gradient(90deg,#fff 0 33.3%,#11457a 33.3% 66.6%,#c8102e 66.6% 100%); opacity:.9}
+[data-theme="dark"] .flagline{opacity:.75}
+
+/* nav */
+header.nav{position:sticky; top:0; z-index:50; background:color-mix(in srgb,var(--paper) 88%, transparent); backdrop-filter:blur(12px); border-bottom:1px solid var(--line)}
+.nav-inner{display:flex; align-items:center; gap:28px; height:60px}
+.brand{display:flex; align-items:baseline; gap:10px; font-family:var(--font-display); font-weight:600; font-size:20px; letter-spacing:-.02em; white-space:nowrap}
+.brand small{font-family:var(--font-mono); font-weight:400; font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--ink-faint)}
+.nav-links{display:flex; gap:22px; margin-left:auto; font-size:14px; font-weight:500}
+.nav-links a{color:var(--ink-soft)}
+.nav-links a:hover{color:var(--ink); text-decoration:none}
+.theme-toggle{background:var(--surface-2); border:1px solid var(--line); color:var(--ink); width:40px; height:34px; border-radius:9px; cursor:pointer; font-size:15px; display:grid; place-items:center}
+.theme-toggle:hover{border-color:var(--line-strong)}
+@media(max-width:860px){.nav-links{display:none}}
+
+/* section scaffolding */
+section{padding:76px 0; border-bottom:1px solid var(--line)}
+.kicker{font-family:var(--font-mono); font-size:12px; letter-spacing:.22em; text-transform:uppercase; color:var(--red); font-weight:500; display:flex; align-items:center; gap:12px; margin-bottom:18px}
+.kicker::before{content:""; width:30px; height:1px; background:var(--red); display:inline-block}
+h2.section-title{font-size:clamp(28px,4vw,44px); max-width:20ch}
+.lede{font-size:19px; color:var(--ink-soft); max-width:64ch; margin-top:18px}
+
+/* hero */
+.hero{padding:64px 0 72px; position:relative; overflow:hidden}
+.hero h1{font-size:clamp(40px,7vw,88px); letter-spacing:-.03em; font-weight:600}
+.hero h1 em{font-style:italic; color:var(--blue)}
+.hero .sub{font-size:clamp(18px,2.4vw,23px); color:var(--ink-soft); max-width:60ch; margin-top:24px}
+.hero-meta{display:flex; flex-wrap:wrap; gap:12px; margin-top:32px}
+.chip{font-family:var(--font-mono); font-size:12.5px; letter-spacing:.03em; padding:8px 13px; border:1px solid var(--line-strong); border-radius:999px; background:var(--surface); color:var(--ink-soft)}
+.chip b{color:var(--ink); font-weight:600}
+.hero-figure{margin-top:44px; display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:var(--line); border:1px solid var(--line); border-radius:14px; overflow:hidden}
+.hf-cell{background:var(--surface); padding:20px 22px}
+.hf-cell .n{font-family:var(--font-mono); font-size:clamp(24px,3vw,34px); font-weight:600; letter-spacing:-.02em; color:var(--blue)}
+.hf-cell .l{font-size:12.5px; color:var(--ink-soft); margin-top:4px; line-height:1.35}
+@media(max-width:760px){.hero-figure{grid-template-columns:repeat(2,1fr)}}
+
+.notice{margin-top:28px; display:flex; gap:14px; align-items:flex-start; background:var(--red-wash); border:1px solid color-mix(in srgb,var(--red) 30%, transparent); border-radius:12px; padding:16px 18px; font-size:14.5px; color:var(--ink)}
+.notice b{color:var(--red)}
+
+/* bond cards */
+.grid-3{display:grid; grid-template-columns:repeat(3,1fr); gap:20px; margin-top:40px}
+@media(max-width:920px){.grid-3{grid-template-columns:1fr}}
+.bond{background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:26px; position:relative; box-shadow:var(--shadow); display:flex; flex-direction:column}
+.bond::before{content:""; position:absolute; inset:0 0 auto 0; height:4px; border-radius:16px 16px 0 0}
+.bond.fix::before{background:var(--blue)}
+.bond.infl::before{background:var(--red)}
+.bond.flexi::before{background:var(--gold)}
+.bond .tag{font-family:var(--font-mono); font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--ink-faint)}
+.bond h3{font-size:23px; margin:8px 0 4px}
+.bond .rate{font-family:var(--font-mono); font-size:34px; font-weight:600; letter-spacing:-.02em; margin:14px 0 2px}
+.bond.fix .rate{color:var(--blue)} .bond.infl .rate{color:var(--red)} .bond.flexi .rate{color:var(--gold)}
+.bond .rate small{font-size:14px; color:var(--ink-soft); font-weight:400; letter-spacing:0}
+.bond ul{list-style:none; padding:0; margin:16px 0 0; font-size:14.5px}
+.bond li{padding:9px 0; border-top:1px solid var(--line); display:flex; justify-content:space-between; gap:14px}
+.bond li:first-child{border-top:0}
+.bond li span:first-child{color:var(--ink-soft)}
+.bond li span:last-child{text-align:right; font-weight:500}
+.bond .foot{margin-top:16px; font-size:13px; color:var(--ink-soft); line-height:1.5}
+
+/* step / how-to */
+.steps{display:grid; grid-template-columns:repeat(2,1fr); gap:20px; margin-top:38px}
+@media(max-width:820px){.steps{grid-template-columns:1fr}}
+.step{background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:24px 26px}
+.step h4{font-size:19px; display:flex; align-items:baseline; gap:12px; margin-bottom:12px}
+.step h4 .num{font-family:var(--font-mono); font-size:13px; color:var(--red); border:1px solid var(--line-strong); border-radius:6px; padding:2px 8px}
+.step p{margin:8px 0; font-size:14.5px; color:var(--ink-soft)}
+.step p b{color:var(--ink)}
+.step .kv{display:flex; justify-content:space-between; gap:10px; padding:7px 0; border-top:1px dashed var(--line); font-size:14px}
+.step .kv span:first-child{color:var(--ink-soft)}
+.step .kv span:last-child{font-family:var(--font-mono); font-weight:500}
+
+.callout{background:var(--blue-wash); border:1px solid color-mix(in srgb,var(--blue) 26%, transparent); border-radius:12px; padding:18px 20px; margin-top:24px; font-size:14.5px}
+.callout b{color:var(--blue)}
+
+/* calculator */
+.calc{display:grid; grid-template-columns:360px 1fr; gap:28px; margin-top:40px; align-items:start}
+@media(max-width:1000px){.calc{grid-template-columns:1fr}}
+.panel{background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:24px; box-shadow:var(--shadow)}
+.controls{position:sticky; top:76px}
+.field{margin-bottom:18px}
+.field:last-child{margin-bottom:0}
+.field label{display:block; font-size:13px; font-weight:600; margin-bottom:7px; letter-spacing:.01em}
+.field .hint{font-size:12px; color:var(--ink-faint); font-weight:400; margin-top:5px; line-height:1.4}
+input[type=number],select{width:100%; background:var(--paper); border:1px solid var(--line-strong); color:var(--ink); border-radius:9px; padding:10px 12px; font-family:var(--font-mono); font-size:15px; font-variant-numeric:tabular-nums}
+input[type=number]:focus,select:focus{outline:2px solid var(--blue-soft); outline-offset:-1px; border-color:var(--blue-soft)}
+input[type=range]{width:100%; accent-color:var(--blue)}
+.seg{display:flex; gap:6px; flex-wrap:wrap}
+.seg button{flex:1; min-width:0; background:var(--paper); border:1px solid var(--line-strong); color:var(--ink-soft); border-radius:8px; padding:8px 6px; font-family:var(--font-body); font-size:13px; font-weight:500; cursor:pointer}
+.seg button.active{background:var(--blue); border-color:var(--blue); color:#fff}
+[data-theme="dark"] .seg button.active{color:#0c0e13}
+.seg.four button{font-size:12.5px; padding:9px 4px}
+.range-row{display:flex; align-items:center; gap:12px}
+.range-row output{font-family:var(--font-mono); font-weight:600; min-width:74px; text-align:right; font-size:15px}
+.wd-list{display:flex; flex-direction:column; gap:8px; margin-top:4px}
+.wd-row{display:grid; grid-template-columns:70px 1fr 34px; gap:8px; align-items:center}
+.wd-row input{font-size:14px; padding:8px 10px}
+.wd-row button{background:var(--red-wash); border:1px solid color-mix(in srgb,var(--red) 30%,transparent); color:var(--red); border-radius:8px; cursor:pointer; height:36px; font-size:16px}
+.btn-add{margin-top:10px; width:100%; background:var(--surface-2); border:1px dashed var(--line-strong); color:var(--ink-soft); border-radius:9px; padding:9px; cursor:pointer; font-size:13.5px; font-weight:500}
+.btn-add:hover{border-color:var(--blue-soft); color:var(--blue)}
+
+/* results */
+.metrics{display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--line); border:1px solid var(--line); border-radius:14px; overflow:hidden}
+@media(max-width:640px){.metrics{grid-template-columns:repeat(2,1fr)}}
+.metric{background:var(--surface); padding:18px 20px}
+.metric .l{font-size:12px; color:var(--ink-soft); text-transform:uppercase; letter-spacing:.06em}
+.metric .v{font-family:var(--font-mono); font-size:clamp(19px,2.3vw,25px); font-weight:600; letter-spacing:-.02em; margin-top:6px}
+.metric .v.pos{color:var(--green)} .metric .v.neg{color:var(--red)} .metric .v.blue{color:var(--blue)}
+.metric .sub{font-size:12px; color:var(--ink-faint); margin-top:3px; font-family:var(--font-mono)}
+
+.chart-card{background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:22px 20px 16px; margin-top:22px; box-shadow:var(--shadow)}
+.chart-head{display:flex; justify-content:space-between; align-items:baseline; gap:14px; margin-bottom:8px; flex-wrap:wrap}
+.chart-head h4{font-size:18px}
+.legend{display:flex; gap:16px; flex-wrap:wrap; font-size:12.5px; color:var(--ink-soft)}
+.legend span{display:inline-flex; align-items:center; gap:7px}
+.legend i{width:14px; height:3px; border-radius:2px; display:inline-block}
+svg.chart{width:100%; height:auto; display:block; overflow:visible}
+.chart-note{font-size:12.5px; color:var(--ink-faint); margin-top:10px}
+
+.tbl-wrap{margin-top:22px; border:1px solid var(--line); border-radius:14px; overflow:hidden}
+.tbl-scroll{overflow:auto; max-height:420px}
+table{width:100%; border-collapse:collapse; font-size:13.5px; font-variant-numeric:tabular-nums; font-family:var(--font-mono)}
+thead th{position:sticky; top:0; background:var(--surface-2); text-align:right; padding:11px 14px; font-weight:600; font-size:12px; color:var(--ink-soft); border-bottom:1px solid var(--line-strong); white-space:nowrap}
+thead th:first-child{text-align:left}
+tbody td{padding:9px 14px; text-align:right; border-bottom:1px solid var(--line); white-space:nowrap}
+tbody td:first-child{text-align:left; font-weight:600}
+tbody tr:hover{background:var(--surface-2)}
+td.neg{color:var(--red)} td.pos{color:var(--green)}
+
+/* inflation */
+.infl-grid{display:grid; grid-template-columns:1.4fr 1fr; gap:24px; margin-top:40px; align-items:start}
+@media(max-width:920px){.infl-grid{grid-template-columns:1fr}}
+.avg-cards{display:grid; grid-template-columns:1fr 1fr; gap:14px}
+.avg{background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:18px}
+.avg .n{font-family:var(--font-mono); font-size:30px; font-weight:600; color:var(--red)}
+.avg .l{font-size:13px; color:var(--ink-soft); margin-top:4px}
+.erosion{grid-column:1/-1; background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:20px}
+.erosion p{margin:0 0 12px; font-size:14.5px; color:var(--ink-soft)}
+.erosion .big{font-family:var(--font-display); font-size:22px; color:var(--ink)}
+.erosion .big b{color:var(--red)}
+
+/* links */
+.links-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:14px; margin-top:36px}
+@media(max-width:760px){.links-grid{grid-template-columns:1fr}}
+.lgroup h4{font-size:15px; font-family:var(--font-mono); font-weight:600; text-transform:uppercase; letter-spacing:.08em; color:var(--ink-soft); margin-bottom:14px}
+.link{display:block; background:var(--surface); border:1px solid var(--line); border-radius:11px; padding:14px 16px; margin-bottom:10px; transition:border-color .15s}
+.link:hover{border-color:var(--blue-soft); text-decoration:none}
+.link .t{font-weight:600; color:var(--ink); font-size:15px}
+.link .u{font-family:var(--font-mono); font-size:12px; color:var(--ink-faint); margin-top:3px; word-break:break-all}
+.link .d{font-size:13px; color:var(--ink-soft); margin-top:5px}
+
+footer{padding:52px 0 60px; color:var(--ink-soft); font-size:13.5px}
+footer .disc{background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:20px 22px; margin-bottom:24px}
+footer .disc b{color:var(--ink)}
+footer .fb{display:flex; justify-content:space-between; gap:20px; flex-wrap:wrap; align-items:center}
+</style>
+</head>
+<body>
+<div class="flagline"></div>
+<header class="nav">
+  <div class="wrap nav-inner">
+    <div class="brand">Dluhopis&nbsp;Republiky <small>průvodce&nbsp;/&nbsp;kalkulačka</small></div>
+    <nav class="nav-links">
+      <a href="#typy">Typy</a>
+      <a href="#jak">Jak zacházet</a>
+      <a href="#koupit">Kde koupit</a>
+      <a href="#kalkulacka">Kalkulačka</a>
+      <a href="#inflace">Inflace</a>
+      <a href="#odkazy">Odkazy</a>
+    </nav>
+    <button class="theme-toggle" id="themeToggle" title="Přepnout světlý/tmavý režim" aria-label="Přepnout režim">◐</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+<!-- HERO -->
+<section class="hero" style="border-bottom:1px solid var(--line)">
+  <h1>Půjčte státu.<br><em>Chraňte úspory</em> před inflací.</h1>
+  <p class="sub">Nezávislý průvodce státními spořicími dluhopisy <b>Dluhopis Republiky</b> — jak fungují, kde je koupit, jak s nimi zacházet — a pokročilá kalkulačka, která simuluje dlouhodobé investování, vklady i výběry a ukazuje, kolik z výnosu ukousne reálná inflace.</p>
+  <div class="hero-meta">
+    <span class="chip">Emise <b>15. 7. 2026</b></span>
+    <span class="chip">Fixní ⌀ <b>4,544 %</b> p.a.</span>
+    <span class="chip">Proti-inflační <b>CPI + prémie</b></span>
+    <span class="chip">Flexi <b>~3,50 %</b> p.a.</span>
+    <span class="chip">Výnos <b>osvobozen od daně</b></span>
+  </div>
+  <div class="hero-figure">
+    <div class="hf-cell"><div class="n">1 Kč</div><div class="l">jmenovitá hodnota 1 kusu, minimální nákup 1 000 Kč</div></div>
+    <div class="hf-cell"><div class="n">5 let</div><div class="l">splatnost fixního i proti-inflačního dluhopisu</div></div>
+    <div class="hf-cell"><div class="n">0 %</div><div class="l">daň z výnosu (osvobozeno pro fyzické osoby)</div></div>
+    <div class="hf-cell"><div class="n">1×/rok</div><div class="l">reinvestice výnosu i okno předčasného splacení</div></div>
+  </div>
+  <div class="notice">
+    <span>⚠︎</span>
+    <div><b>Není investiční doporučení.</b> Údaje odpovídají emisi z 15. 7. 2026 a oficiálním emisním podmínkám Ministerstva financí ČR; slouží ke vzdělávacím účelům. Sazby proti-inflačního a Flexi dluhopisu se v čase mění — před nákupem si ověřte aktuální hodnoty v <a href="#odkazy">oficiálních zdrojích</a>.</div>
+  </div>
+</section>
+
+<!-- TYPY -->
+<section id="typy">
+  <div class="kicker">Tři nástroje, tři strategie</div>
+  <h2 class="section-title">Typy dluhopisů a jak se počítá výnos</h2>
+  <p class="lede">Emise 15. 7. 2026 nabízí tři varianty. Všechny jsou zaknihované, vedené na majetkovém účtu u MF, jmenovitá hodnota 1 Kč a výnos se <b>reinvestuje</b> (připisuje jako další kusy) — až poslední kupon se vyplácí v hotovosti.</p>
+
+  <div class="grid-3">
+    <div class="bond fix">
+      <div class="tag">SD-R · fixní · ISIN CZ0001007686</div>
+      <h3>Fixní dluhopis</h3>
+      <div class="rate">4,544&nbsp;%<small> ⌀ p.a. do splatnosti</small></div>
+      <ul>
+        <li><span>Rok 1–2</span><span>3,50 %</span></li>
+        <li><span>Rok 3</span><span>4,25 %</span></li>
+        <li><span>Rok 4</span><span>5,00 %</span></li>
+        <li><span>Rok 5</span><span>6,50 %</span></li>
+        <li><span>Reinvestice</span><span>ročně, složené úročení</span></li>
+      </ul>
+      <div class="foot">Rostoucí (step-up) sazba předem daná. Průměr 4,544 % vzniká kombinací rostoucích kuponů a ročního složeného úročení. Jistota bez ohledu na inflaci.</div>
+    </div>
+
+    <div class="bond infl">
+      <div class="tag">SD-I · proti-inflační · ISIN CZ0001007694</div>
+      <h3>Proti-inflační</h3>
+      <div class="rate">CPI&nbsp;+&nbsp;prémie<small></small></div>
+      <ul>
+        <li><span>Sazba rok 1–4</span><span>meziroční CPI</span></li>
+        <li><span>Strop ročního CPI</span><span>5,00 %</span></li>
+        <li><span>Marže v 5. roce</span><span>+2,50 %</span></li>
+        <li><span>Nadinflace &gt; 5 %</span><span>doplatek ke splatnosti</span></li>
+        <li><span>Reset CPI</span><span>meziročně, květen/květen</span></li>
+      </ul>
+      <div class="foot">Kopíruje spotřebitelské ceny ČSÚ (meziroční, květen vs. květen, na 6 des. míst). To, co inflace přeteče přes 5 % ročně, se schová a vyplatí až při držení do splatnosti spolu s marží 2,5 %.</div>
+    </div>
+
+    <div class="bond flexi">
+      <div class="tag">Flexi Bond · likvidní · ISIN CZ0001007702</div>
+      <h3>Flexi Bond</h3>
+      <div class="rate">~3,50&nbsp;%<small> p.a. (~repo ČNB)</small></div>
+      <ul>
+        <li><span>Splatnost</span><span>3 měsíce (rolluje se)</span></li>
+        <li><span>Sazba</span><span>odvozena od 2T repo ČNB</span></li>
+        <li><span>Likvidita</span><span>výplata každé čtvrtletí</span></li>
+        <li><span>Výstup</span><span>nereinvestovat ≥ 4 prac. dny předem</span></li>
+        <li><span>Jmenovitá h.</span><span>1 Kč</span></li>
+      </ul>
+      <div class="foot">Krátká, likvidní „parkovací" varianta. Sazba se odvíjí od dvoutýdenní repo sazby ČNB s počáteční podlahou 3,50 %. Vhodná pro rezervu, ne pro dlouhý horizont.</div>
+    </div>
+  </div>
+
+  <div class="callout"><b>Pro pokročilé:</b> proti-inflační dluhopis je reálně opce na inflaci se stropem 5 % ročně a „memory" prvkem (nadinflace se kumuluje a doplácí ke splatnosti). Fixní je durationově kratší sázka na klesající sazby ČNB — čím dřív se sazby snesou, tím cennější je předem zafixovaných 6,5 % v posledním roce. Kalkulačka níže obojí modeluje vedle sebe.</div>
+</section>
+
+<!-- JAK ZACHAZET -->
+<section id="jak">
+  <div class="kicker">Životní cyklus investice</div>
+  <h2 class="section-title">Jak s dluhopisy zacházet</h2>
+  <p class="lede">Od úpisu po splatnost běží vše přes majetkový účet u Ministerstva financí. Klíčové jsou termíny: reinvestice i předčasné splacení se dějí jen jednou ročně, k výročí emise 15. 7.</p>
+
+  <div class="steps">
+    <div class="step">
+      <h4><span class="num">01</span> Úpis a reinvestice</h4>
+      <p>Ve <b>upisovacím období</b> zadáte objednávku a zaplatíte; k <b>datu emise</b> vám dorazí kusy na účet. Výnos se každý rok (15. 7.) automaticky <b>reinvestuje</b> — připíše se jako nové kusy téže série za 100 % nominálu, takže se úročí složeně.</p>
+      <div class="kv"><span>Min. nákup</span><span>1 000 kusů = 1 000 Kč</span></div>
+      <div class="kv"><span>Max. na typ / tranši</span><span>3 000 000 Kč</span></div>
+      <div class="kv"><span>Reinvestice</span><span>ročně k 15. 7.</span></div>
+    </div>
+
+    <div class="step">
+      <h4><span class="num">02</span> Předčasné splacení</h4>
+      <p>Fixní i proti-inflační lze <b>předčasně splatit jednou ročně</b> k výročí 15. 7. Žádost se podává v okně <b>2. 5. – 31. 5.</b> daného roku. Online <b>bez sankce a bez poplatku</b>, vyplatí se nominál + dosud připsaný výnos.</p>
+      <div class="kv"><span>Okno žádosti</span><span>2. 5. – 31. 5.</span></div>
+      <div class="kv"><span>Splacení</span><span>15. 7. téhož roku</span></div>
+      <div class="kv"><span>Min. objem žádosti</span><span>1 000 kusů</span></div>
+    </div>
+
+    <div class="step">
+      <h4><span class="num">03</span> Pozor u proti-inflačního</h4>
+      <p>Při předčasném výstupu z proti-inflačního dostanete CPI výnos <b>zastropovaný na 5 % p.a.</b> za dokončená období. <b>Marže 2,5 % i doplatek nadinflace</b> nad 5 % propadají — vyplácejí se jen při držení do splatnosti (15. 7. 2031).</p>
+      <div class="kv"><span>Do splatnosti</span><span>plný výnos + prémie</span></div>
+      <div class="kv"><span>Předčasně</span><span>jen CPI do stropu 5 %</span></div>
+    </div>
+
+    <div class="step">
+      <h4><span class="num">04</span> Splatnost a daně</h4>
+      <p>Ke splatnosti se vyplatí nominál + poslední kupon na účet — nebo podáte <b>žádost o reinvestici</b> do navazující emise. Výnos je pro fyzické osoby <b>osvobozen od daně z příjmů</b> (zák. č. 586/1992 Sb.), neplatí se ani srážková daň.</p>
+      <div class="kv"><span>Daň z výnosu</span><span>0 % (osvobozeno)</span></div>
+      <div class="kv"><span>Rozhodný den</span><span>10. 7. 2031</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- KDE KOUPIT -->
+<section id="koupit">
+  <div class="kicker">Přístup k emisi</div>
+  <h2 class="section-title">Kde a jak koupit</h2>
+  <p class="lede">Nejdřív potřebujete zdarma zřízený majetkový účet v evidenci MF. Pak online z gauče, nebo na pobočce distributora.</p>
+
+  <div class="steps">
+    <div class="step">
+      <h4><span class="num">→</span> Online (zdarma)</h4>
+      <p>Účet zřídíte a dluhopisy koupíte přes portál <a href="https://dluhopisy.gov.cz/" target="_blank" rel="noopener">dluhopisy.gov.cz</a> s ověřením přes <b>Bankovní identitu</b> nebo <b>mobilní klíč eGovernmentu / eID</b>. Online transakce jsou bez poplatku.</p>
+      <div class="kv"><span>Poplatek</span><span>0 Kč</span></div>
+      <div class="kv"><span>Ověření</span><span>Bankovní identita / eID</span></div>
+    </div>
+    <div class="step">
+      <h4><span class="num">→</span> Pobočka / Czech POINT</h4>
+      <p>Účet lze zřídit i na <b>Czech POINTu</b>. Fixní a proti-inflační dluhopis nabízejí smluvní distributoři — <b>Česká spořitelna</b> a <b>ČSOB</b> (desítky poboček). Distributor si může účtovat vlastní poplatek.</p>
+      <div class="kv"><span>Distributoři</span><span>Česká spořitelna, ČSOB</span></div>
+      <div class="kv"><span>Czech POINT</span><span>zřízení účtu</span></div>
+    </div>
+    <div class="step">
+      <h4><span class="num">→</span> Kdo může nakupovat</h4>
+      <p>Jen <b>fyzické osoby</b> — včetně <b>nezletilých i cizinců</b>. Právnické osoby ne. Bez dolní věkové hranice. Nutný je CZK platební účet u banky v ČR a doklad totožnosti.</p>
+      <div class="kv"><span>Nezletilí</span><span>ano</span></div>
+      <div class="kv"><span>Cizinci</span><span>ano</span></div>
+      <div class="kv"><span>Firmy</span><span>ne</span></div>
+    </div>
+    <div class="step">
+      <h4><span class="num">→</span> Co si připravit</h4>
+      <p>Doklad totožnosti, <b>CZK účet</b> v ČR pro připsání výplat, a prostředek elektronické identity. U objednávek nad 300 000 kusů může MF chtít <b>doložení původu prostředků</b>.</p>
+      <div class="kv"><span>AML práh</span><span>&gt; 300 000 Kč</span></div>
+      <div class="kv"><span>Platba do</span><span>7. 7. 2026 (1. tranše)</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- KALKULACKA -->
+<section id="kalkulacka">
+  <div class="kicker">Simulace · reálná data</div>
+  <h2 class="section-title">Investiční kalkulačka</h2>
+  <p class="lede">Model s ročním krokem (reinvestice i výplaty jsou roční). Zadejte vklady, pravidelné příspěvky i výběry a sledujte nominální i <b>reálnou</b> hodnotu po odečtení inflace. Data sazeb z emisních podmínek, inflace ze série ČSÚ.</p>
+
+  <div class="calc">
+    <!-- CONTROLS -->
+    <div class="panel controls">
+      <div class="field">
+        <label>Typ dluhopisu</label>
+        <div class="seg four" id="typeSeg">
+          <button data-type="fix" class="active">Fixní</button>
+          <button data-type="infl">Proti-infl.</button>
+          <button data-type="flexi">Flexi</button>
+          <button data-type="savings">Spoř. účet</button>
+        </div>
+        <div class="hint" id="typeHint">Rostoucí sazba 3,5 → 6,5 %, roční reinvestice. Nad 5 let se předpokládá reinvestice do rovnocenné nové emise.</div>
+      </div>
+
+      <div class="field">
+        <label for="initial">Počáteční vklad</label>
+        <input type="number" id="initial" value="100000" min="0" step="1000">
+        <div class="hint">Kč. Minimální nákup je 1 000 Kč.</div>
+      </div>
+
+      <div class="field">
+        <label for="contrib">Pravidelný vklad</label>
+        <input type="number" id="contrib" value="3000" min="0" step="500">
+        <div class="seg" id="freqSeg" style="margin-top:8px">
+          <button data-freq="monthly" class="active">Měsíčně</button>
+          <button data-freq="yearly">Ročně</button>
+          <button data-freq="none">Bez</button>
+        </div>
+        <div class="hint">Připisuje se na začátku roku (roční model).</div>
+      </div>
+
+      <div class="field">
+        <label for="years">Horizont</label>
+        <div class="range-row">
+          <input type="range" id="years" min="1" max="30" value="10">
+          <output id="yearsOut">10 let</output>
+        </div>
+        <div class="hint">Splatnost emise je 5 let; delší horizont = rolování do navazujících emisí.</div>
+      </div>
+
+      <div class="field">
+        <label>Jednorázové výběry</label>
+        <div class="wd-list" id="wdList"></div>
+        <button class="btn-add" id="addWd">+ přidat výběr</button>
+        <div class="hint">U pětiletých dluhopisů reálně jen k výročí 15. 7.; Flexi a spoř. účet kdykoli.</div>
+      </div>
+
+      <div class="field">
+        <label for="inflMode">Předpoklad inflace</label>
+        <select id="inflMode">
+          <option value="3.12">Dlouhodobý ⌀ ČSÚ od 2000 — 3,12 %</option>
+          <option value="4.49">Posledních 10 let — 4,49 %</option>
+          <option value="2.0">Cíl ČNB — 2,0 %</option>
+          <option value="replay">Reálná historie ČSÚ (opakuje se)</option>
+          <option value="custom">Vlastní hodnota…</option>
+        </select>
+        <input type="number" id="inflCustom" value="3.5" step="0.1" style="margin-top:8px; display:none">
+        <div class="hint">Geometrický průměr. U proti-inflačního řídí i kupon (přirozené provázání).</div>
+      </div>
+
+      <div class="field" id="savingsField" style="display:none">
+        <label for="savingsRate">Úrok spořicího účtu</label>
+        <input type="number" id="savingsRate" value="3.0" step="0.1">
+        <div class="hint">% p.a. Z úroku se strhne 15% srážková daň.</div>
+      </div>
+
+      <div class="field" id="flexiField" style="display:none">
+        <label for="flexiRate">Předpokládaná sazba Flexi</label>
+        <input type="number" id="flexiRate" value="3.5" step="0.1">
+        <div class="hint">% p.a. Odvíjí se od 2T repo ČNB.</div>
+      </div>
+    </div>
+
+    <!-- RESULTS -->
+    <div>
+      <div class="metrics" id="metrics"></div>
+
+      <div class="chart-card">
+        <div class="chart-head">
+          <h4>Vývoj hodnoty v čase</h4>
+          <div class="legend">
+            <span><i style="background:var(--blue)"></i>Nominální</span>
+            <span><i style="background:var(--green)"></i>Reálná (po inflaci)</span>
+            <span><i style="background:var(--ink-faint)"></i>Vloženo netto</span>
+          </div>
+        </div>
+        <div id="growthChart"></div>
+        <div class="chart-note" id="growthNote"></div>
+      </div>
+
+      <div class="chart-card">
+        <div class="chart-head">
+          <h4>Srovnání typů — reálná hodnota na konci</h4>
+          <div class="legend"><span>Stejné vklady, výběry i inflace</span></div>
+        </div>
+        <div id="compareChart"></div>
+        <div class="chart-note">Reálná (inflací očištěná) konečná hodnota při identickém scénáři. Spořicí účet zdaněn 15 %.</div>
+      </div>
+
+      <div class="tbl-wrap">
+        <div class="tbl-scroll">
+          <table id="yearTable">
+            <thead><tr>
+              <th>Rok</th><th>Vklad</th><th>Výběr</th><th>Sazba</th><th>Výnos</th><th>Zůstatek</th><th>Reálně</th><th>Kum. inflace</th>
+            </tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INFLACE -->
+<section id="inflace">
+  <div class="kicker">Tichý nepřítel úspor</div>
+  <h2 class="section-title">Inflace v Česku a znehodnocení úspor</h2>
+  <p class="lede">Průměrná roční míra inflace ČSÚ (klouzavý 12měsíční průměr), 1994–2025. Skok 2022–2023 ukazuje, proč fixní 4,5 % nemusí stačit — a proč proti-inflační dluhopis existuje.</p>
+
+  <div class="chart-card">
+    <div class="chart-head">
+      <h4>Průměrná roční míra inflace (ČSÚ)</h4>
+      <div class="legend"><span><i style="background:var(--red)"></i>&gt; 5 %</span><span><i style="background:var(--blue)"></i>≤ 5 %</span><span><i style="background:var(--ink-faint);height:1px"></i>Cíl ČNB 2 %</span></div>
+    </div>
+    <div id="inflChart"></div>
+    <div class="chart-note">Zdroj: Český statistický úřad. „Průměrná míra inflace" = změna průměrné cenové hladiny za 12 měsíců proti předchozím 12 měsícům.</div>
+  </div>
+
+  <div class="infl-grid">
+    <div class="avg-cards">
+      <div class="avg"><div class="n">4,49 %</div><div class="l">⌀ posledních 10 let (2016–2025), geometricky</div></div>
+      <div class="avg"><div class="n">3,30 %</div><div class="l">⌀ posledních 20 let (2006–2025)</div></div>
+      <div class="avg"><div class="n">3,12 %</div><div class="l">⌀ od roku 2000, nejreprezentativnější</div></div>
+      <div class="avg"><div class="n">2,0 %</div><div class="l">cíl ČNB (od 2010), pásmo ±1 p.b.</div></div>
+      <div class="erosion">
+        <p>Kolik kupní síly ztratí <b>100 000 Kč</b> držených v hotovosti:</p>
+        <div class="range-row" style="margin-bottom:14px">
+          <input type="range" id="eroYears" min="1" max="40" value="20">
+          <output id="eroYearsOut" style="min-width:60px">20 let</output>
+        </div>
+        <div class="big" id="eroText"></div>
+      </div>
+    </div>
+    <div class="avg" style="align-self:stretch">
+      <div class="l" style="font-size:14px; color:var(--ink); line-height:1.6">
+        <b style="font-family:var(--font-display); font-size:19px; color:var(--ink)">Proč na tom záleží</b><br><br>
+        Fixní dluhopis dá jistých <b>4,5 %</b>. Když inflace klesne k cíli ČNB (2 %), je to slušný reálný výnos ~2,5 %. Ale v roce 2022 (<b>15,1 %</b>) by fixní 4,5 % znamenalo reálnou ztrátu přes 10 % za rok.<br><br>
+        Proti-inflační dluhopis takový rok částečně pokryje (do stropu 5 % + doplatek ke splatnosti). Kalkulačka nahoře to spočítá — přepněte předpoklad inflace na <b>„Reálná historie ČSÚ"</b> a porovnejte typy.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ODKAZY -->
+<section id="odkazy">
+  <div class="kicker">Ověřené zdroje</div>
+  <h2 class="section-title">Odkazy a další čtení</h2>
+  <p class="lede">Než investujete, čtěte primární zdroje. Sazby a termíny se mění s každou tranší.</p>
+
+  <div class="links-grid">
+    <div class="lgroup">
+      <h4>Oficiální — Ministerstvo financí & ČNB</h4>
+      <a class="link" href="https://dluhopisy.gov.cz/" target="_blank" rel="noopener">
+        <div class="t">dluhopisy.gov.cz — oficiální portál</div>
+        <div class="u">dluhopisy.gov.cz</div>
+        <div class="d">Zřízení majetkového účtu, nákup, správa, předčasné splacení.</div></a>
+      <a class="link" href="https://dluhopisy.gov.cz/cs/o-dluhopisech/typy-dluhopisu/emise-15-7-2026-1833" target="_blank" rel="noopener">
+        <div class="t">Detail emise 15. 7. 2026</div>
+        <div class="u">dluhopisy.gov.cz/…/emise-15-7-2026-1833</div>
+        <div class="d">ISINy, termíny, parametry aktuální emise.</div></a>
+      <a class="link" href="https://dluhopisy.gov.cz/cs/o-dluhopisech/oznameni/oznameni-o-vynosu" target="_blank" rel="noopener">
+        <div class="t">Oznámení o výnosu (aktuální sazby)</div>
+        <div class="u">dluhopisy.gov.cz/…/oznameni-o-vynosu</div>
+        <div class="d">Publikované sazby proti-inflačního a Flexi dluhopisu.</div></a>
+      <a class="link" href="https://dluhopisy.gov.cz/cs/uzitecne/ochrana-investice-pred-inflaci" target="_blank" rel="noopener">
+        <div class="t">Jak funguje ochrana před inflací</div>
+        <div class="u">dluhopisy.gov.cz/…/ochrana-investice-pred-inflaci</div>
+        <div class="d">Přesný mechanismus CPI resetu a stropu.</div></a>
+      <a class="link" href="https://www.cnb.cz/cs/menova-politika/inflacni-cil/" target="_blank" rel="noopener">
+        <div class="t">ČNB — inflační cíl</div>
+        <div class="u">cnb.cz/…/inflacni-cil</div>
+        <div class="d">Cíl 2 % ±1 p.b., měnová politika.</div></a>
+    </div>
+
+    <div class="lgroup">
+      <h4>Emisní podmínky, statistika, analýzy</h4>
+      <a class="link" href="https://dluhopisy.gov.cz/assets/attachments/2026-05-14_Emisni-podminky-pro-FIXNI-statni-dluhopis-Ceske-republiky-2026-2031-.pdf" target="_blank" rel="noopener">
+        <div class="t">Emisní podmínky — Fixní (PDF)</div>
+        <div class="u">…Emisni-podminky-pro-FIXNI…pdf</div>
+        <div class="d">Oficiální tabulka sazeb 3,5 / 3,5 / 4,25 / 5 / 6,5 %.</div></a>
+      <a class="link" href="https://dluhopisy.gov.cz/assets/attachments/2026-05-14_Emisni-podminky-pro-PROTI-INFLACNI-statni-dluhopis-Ceske-republiky-2026-2031-.pdf" target="_blank" rel="noopener">
+        <div class="t">Emisní podmínky — Proti-inflační (PDF)</div>
+        <div class="u">…Emisni-podminky-pro-PROTI-INFLACNI…pdf</div>
+        <div class="d">Přesný vzorec CPI, strop 5 %, prémie ke splatnosti.</div></a>
+      <a class="link" href="https://csu.gov.cz/csu/czso/mira_inflace" target="_blank" rel="noopener">
+        <div class="t">ČSÚ — míra inflace (definice + data)</div>
+        <div class="u">csu.gov.cz/csu/czso/mira_inflace</div>
+        <div class="d">Zdroj historické série použité v kalkulačce.</div></a>
+      <a class="link" href="https://www.mesec.cz/clanky/dluhopisy-republiky-podminky-jak-na-nakup-hodnoceni/" target="_blank" rel="noopener">
+        <div class="t">Měšec.cz — podmínky, jak nakoupit, hodnocení</div>
+        <div class="u">mesec.cz/…/dluhopisy-republiky…</div>
+        <div class="d">Nezávislá analýza a praktický návod.</div></a>
+      <a class="link" href="https://www.penize.cz/terminovane-vklady/483454-dluhopis-republiky-vyplati-se-srovnani-se-sporenim-v-bance" target="_blank" rel="noopener">
+        <div class="t">Peníze.cz — srovnání se spořením v bance</div>
+        <div class="u">penize.cz/…/dluhopis-republiky-vyplati-se</div>
+        <div class="d">Kdy se vyplatí oproti spořicímu účtu.</div></a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="wrap">
+  <div class="disc">
+    <b>Upozornění.</b> Tento web je nezávislý vzdělávací nástroj, nikoli nabídka, investiční poradenství ani oficiální stránka státu. Kalkulačka pracuje s modelovými předpoklady (roční krok, příspěvky na začátku roku, reinvestice, u proti-inflačního zjednodušené odložení nadinflace) a skutečné výnosy se mohou lišit. Sazby proti-inflačního a Flexi dluhopisu se mění dle CPI a repo sazby ČNB. Před investicí ověřte parametry v <a href="#odkazy">oficiálních zdrojích</a>. Výnos je pro fyzické osoby osvobozen od daně z příjmů.
+  </div>
+  <div class="fb">
+    <span>Data: emisní podmínky MF ČR (emise 15. 7. 2026) · série inflace ČSÚ 1994–2025 · cíl ČNB.</span>
+    <span class="mono" style="color:var(--ink-faint)">v1 · statická stránka bez sledování</span>
+  </div>
+</footer>
+
+<script>
+"use strict";
+
+const CZ_INFLATION = [
+  [1994,10.0],[1995,9.1],[1996,8.8],[1997,8.5],[1998,10.7],[1999,2.1],
+  [2000,3.9],[2001,4.7],[2002,1.8],[2003,0.1],[2004,2.8],[2005,1.9],
+  [2006,2.5],[2007,2.8],[2008,6.3],[2009,1.0],[2010,1.5],[2011,1.9],
+  [2012,3.3],[2013,1.4],[2014,0.4],[2015,0.3],[2016,0.7],[2017,2.5],
+  [2018,2.1],[2019,2.8],[2020,3.2],[2021,3.8],[2022,15.1],[2023,10.7],
+  [2024,2.4],[2025,2.5]
+];
+
+const FIX_SCHEDULE = [3.50,3.50,4.25,5.00,6.50];
+const ANTIINFL_CAP = 5.0;
+const ANTIINFL_YEAR5_MARGIN = 2.50;
+const SAVINGS_TAX = 0.15;
+
+const fmtCZK = v => new Intl.NumberFormat('cs-CZ',{style:'currency',currency:'CZK',maximumFractionDigits:0}).format(Math.round(v));
+const fmtNum = v => new Intl.NumberFormat('cs-CZ',{maximumFractionDigits:0}).format(Math.round(v));
+const fmtPct = (v,d=2) => new Intl.NumberFormat('cs-CZ',{minimumFractionDigits:d,maximumFractionDigits:d}).format(v)+' %';
+
+const state = {
+  type:'fix', initial:100000, contrib:3000, freq:'monthly', years:10,
+  withdrawals:[], inflMode:'3.12', inflCustom:3.5, savingsRate:3.0, flexiRate:3.5
+};
+
+function inflationForYear(y){
+  if(state.inflMode==='replay'){
+    return CZ_INFLATION[(y-1)%CZ_INFLATION.length][1];
+  }
+  if(state.inflMode==='custom') return state.inflCustom;
+  return parseFloat(state.inflMode);
+}
+
+function bondRate(type, holdingYear, cpi){
+  if(type==='fix'){
+    return FIX_SCHEDULE[(holdingYear-1)%5];
+  }
+  if(type==='infl'){
+    const cyclePos = ((holdingYear-1)%5)+1;
+    const capped = Math.min(cpi, ANTIINFL_CAP);
+    return capped + (cyclePos===5 ? ANTIINFL_YEAR5_MARGIN : 0);
+  }
+  if(type==='flexi') return state.flexiRate;
+  if(type==='savings') return state.savingsRate;
+  return 0;
+}
+
+function contributionPerYear(){
+  if(state.freq==='none') return 0;
+  if(state.freq==='monthly') return state.contrib*12;
+  return state.contrib;
+}
+
+function withdrawalForYear(y){
+  return state.withdrawals.filter(w=>w.year===y).reduce((s,w)=>s+(w.amount||0),0);
+}
+
+function simulate(type){
+  const N = state.years;
+  const C = contributionPerYear();
+  let balance = 0, totalContrib = 0, totalWithdrawn = 0, cpiIndex = 1, deferred = 0;
+  const rows = [];
+  const cashflows = new Array(N+1).fill(0);
+  const cpiAt = new Array(N+1).fill(1);
+
+  balance += state.initial; totalContrib += state.initial;
+  cashflows[0] -= state.initial;
+
+  for(let y=1;y<=N;y++){
+    balance += C; totalContrib += C;
+    cashflows[y-1] -= C;
+
+    const cpi = inflationForYear(y);
+    const rate = bondRate(type, y, cpi);
+    let interest = balance * rate/100;
+    if(type==='savings') interest *= (1-SAVINGS_TAX);
+
+    if(type==='infl' && cpi>ANTIINFL_CAP) deferred += balance*(cpi-ANTIINFL_CAP)/100;
+    balance += interest;
+
+    const cyclePos = ((y-1)%5)+1;
+    if(type==='infl' && (cyclePos===5 || y===N)){ balance += deferred; interest += deferred; deferred = 0; }
+
+    const w = withdrawalForYear(y);
+    let actualW = 0;
+    if(w>0){ actualW = Math.min(w, balance); balance -= actualW; totalWithdrawn += actualW; cashflows[y]+=actualW; }
+
+    cpiIndex *= (1+cpi/100);
+    cpiAt[y] = cpiIndex;
+    const realBalance = balance/cpiIndex;
+
+    rows.push({year:y, contrib:C, withdrawal:actualW, rate, interest, balance, realBalance, cpi, cpiIndex});
+  }
+  cashflows[N] += balance;
+
+  const endNominal = balance;
+  const endReal = balance/cpiIndex;
+  const irr = solveIRR(cashflows);
+  const realCashflows = cashflows.map((c,i)=>c/cpiAt[i]);
+  const realIrr = solveIRR(realCashflows);
+
+  return {rows, endNominal, endReal, totalContrib, totalWithdrawn, cpiIndex, irr, realIrr};
+}
+
+function npv(rate, cf){
+  let s=0; for(let i=0;i<cf.length;i++) s += cf[i]/Math.pow(1+rate,i); return s;
+}
+function solveIRR(cf){
+  if(cf.every(c=>Math.abs(c)<1e-9)) return NaN;
+  let lo=-0.95, hi=2.0, fLo=npv(lo,cf), fHi=npv(hi,cf);
+  if(fLo*fHi>0) return NaN;
+  for(let k=0;k<200;k++){
+    const mid=(lo+hi)/2, f=npv(mid,cf);
+    if(Math.abs(f)<1e-4) return mid;
+    if(fLo*f<0){ hi=mid; fHi=f; } else { lo=mid; fLo=f; }
+  }
+  return (lo+hi)/2;
+}
+
+/* ---- SVG charts ---- */
+function svgEl(w,h){ return `<svg class="chart" viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMid meet">`; }
+
+function lineChart(series, xLabels, opts={}){
+  const W=760,H=340,pL=64,pR=18,pT=18,pB=34;
+  const iw=W-pL-pR, ih=H-pT-pB;
+  let max=0,min=0;
+  series.forEach(s=>s.data.forEach(v=>{ if(v>max)max=v; if(v<min)min=v; }));
+  max = max*1.08 || 1; if(min>0)min=0;
+  const n = xLabels.length;
+  const x = i => pL + (n<=1?0:iw*i/(n-1));
+  const y = v => pT + ih*(1-(v-min)/(max-min));
+  let out = svgEl(W,H);
+  const ticks=5;
+  for(let t=0;t<=ticks;t++){
+    const val=min+(max-min)*t/ticks, yy=y(val);
+    out += `<line x1="${pL}" y1="${yy}" x2="${W-pR}" y2="${yy}" stroke="var(--line)" stroke-width="1"/>`;
+    out += `<text x="${pL-10}" y="${yy+4}" text-anchor="end" font-family="var(--font-mono)" font-size="11" fill="var(--ink-faint)">${shortKc(val)}</text>`;
+  }
+  const step = Math.ceil(n/8);
+  xLabels.forEach((lb,i)=>{ if(i%step===0||i===n-1){ out += `<text x="${x(i)}" y="${H-12}" text-anchor="middle" font-family="var(--font-mono)" font-size="11" fill="var(--ink-faint)">${lb}</text>`; }});
+  series.forEach(s=>{
+    if(s.area){
+      let d=`M ${x(0)} ${y(s.data[0])}`;
+      s.data.forEach((v,i)=> d+=` L ${x(i)} ${y(v)}`);
+      d+=` L ${x(n-1)} ${y(min)} L ${x(0)} ${y(min)} Z`;
+      out += `<path d="${d}" fill="${s.color}" opacity="0.10"/>`;
+    }
+    let d=`M ${x(0)} ${y(s.data[0])}`;
+    s.data.forEach((v,i)=> d+=` L ${x(i)} ${y(v)}`);
+    out += `<path d="${d}" fill="none" stroke="${s.color}" stroke-width="${s.width||2.5}" stroke-dasharray="${s.dash||''}" stroke-linejoin="round" stroke-linecap="round"/>`;
+    s.data.forEach((v,i)=>{
+      out += `<circle cx="${x(i)}" cy="${y(v)}" r="9" fill="transparent"><title>Rok ${xLabels[i]} — ${s.name}: ${fmtCZK(v)}</title></circle>`;
+    });
+  });
+  out += `</svg>`;
+  return out;
+}
+
+function barChart(items, opts={}){
+  const W=760,H=320,pL=64,pR=18,pT=18,pB=48;
+  const iw=W-pL-pR, ih=H-pT-pB;
+  let max=Math.max(...items.map(d=>d.value),1)*1.1;
+  const n=items.length, gap=iw*0.3/n, bw=(iw-gap*(n))/n;
+  const y=v=>pT+ih*(1-v/max);
+  let out=svgEl(W,H);
+  const ticks=5;
+  for(let t=0;t<=ticks;t++){
+    const val=max*t/ticks, yy=y(val);
+    out+=`<line x1="${pL}" y1="${yy}" x2="${W-pR}" y2="${yy}" stroke="var(--line)" stroke-width="1"/>`;
+    out+=`<text x="${pL-10}" y="${yy+4}" text-anchor="end" font-family="var(--font-mono)" font-size="11" fill="var(--ink-faint)">${shortKc(val)}</text>`;
+  }
+  items.forEach((d,i)=>{
+    const bx=pL+gap/2+i*(bw+gap), h=ih*d.value/max, by=pT+ih-h;
+    out+=`<rect x="${bx}" y="${by}" width="${bw}" height="${h}" rx="5" fill="${d.color}"><title>${d.label}: ${fmtCZK(d.value)}</title></rect>`;
+    out+=`<text x="${bx+bw/2}" y="${by-8}" text-anchor="middle" font-family="var(--font-mono)" font-size="12" font-weight="600" fill="var(--ink)">${shortKc(d.value)}</text>`;
+    const words=d.label.split(' ');
+    words.forEach((wd,wi)=> out+=`<text x="${bx+bw/2}" y="${H-30+wi*14}" text-anchor="middle" font-family="var(--font-body)" font-size="12" fill="var(--ink-soft)">${wd}</text>`);
+  });
+  out+=`</svg>`;
+  return out;
+}
+
+function inflBarChart(){
+  const W=760,H=300,pL=44,pR=14,pT=16,pB=40;
+  const iw=W-pL-pR, ih=H-pT-pB;
+  const max=16, n=CZ_INFLATION.length, gap=iw*0.15/n, bw=(iw-gap*n)/n;
+  const y=v=>pT+ih*(1-v/max);
+  let out=svgEl(W,H);
+  for(let t=0;t<=4;t++){
+    const val=max*t/4, yy=y(val);
+    out+=`<line x1="${pL}" y1="${yy}" x2="${W-pR}" y2="${yy}" stroke="var(--line)" stroke-width="1"/>`;
+    out+=`<text x="${pL-8}" y="${yy+4}" text-anchor="end" font-family="var(--font-mono)" font-size="10" fill="var(--ink-faint)">${val} %</text>`;
+  }
+  const y2=y(2);
+  out+=`<line x1="${pL}" y1="${y2}" x2="${W-pR}" y2="${y2}" stroke="var(--ink-faint)" stroke-width="1" stroke-dasharray="4 4"/>`;
+  CZ_INFLATION.forEach((d,i)=>{
+    const [yr,val]=d, bx=pL+gap/2+i*(bw+gap), h=ih*val/max, by=pT+ih-h;
+    const col = val>5 ? 'var(--red)' : 'var(--blue)';
+    out+=`<rect x="${bx}" y="${by}" width="${bw}" height="${h}" rx="2" fill="${col}"><title>${yr}: ${val} %</title></rect>`;
+    if(i%3===0||i===n-1) out+=`<text x="${bx+bw/2}" y="${H-14}" text-anchor="middle" font-family="var(--font-mono)" font-size="10" fill="var(--ink-faint)">${(""+yr).slice(2)}</text>`;
+  });
+  out+=`</svg>`;
+  return out;
+}
+
+function shortKc(v){
+  const a=Math.abs(v);
+  if(a>=1e6) return (v/1e6).toLocaleString('cs-CZ',{maximumFractionDigits:1})+' M';
+  if(a>=1e3) return Math.round(v/1e3)+' k';
+  return Math.round(v)+'';
+}
+
+/* ---- render ---- */
+const TYPE_HINTS = {
+  fix:'Rostoucí sazba 3,5 → 6,5 %, roční reinvestice. Nad 5 let se předpokládá reinvestice do rovnocenné nové emise.',
+  infl:'Kupon = meziroční CPI (strop 5 %) + marže 2,5 % v 5. roce. Nadinflaci nad 5 % model přičte na konci každého 5letého cyklu.',
+  flexi:'Krátký likvidní dluhopis se sazbou ~repo ČNB. Bez složeného růstu ze step-up sazeb.',
+  savings:'Referenční srovnání: běžný spořicí účet. Z úroku se strhne 15% srážková daň.'
+};
+
+function render(){
+  const main = simulate(state.type);
+  const N = state.years;
+
+  const invested = main.totalContrib;
+  const nominalProfit = main.endNominal + main.totalWithdrawn - invested;
+  const purchasingLoss = main.endNominal - main.endReal;
+
+  const metrics = [
+    {l:'Konečná hodnota', v:fmtCZK(main.endNominal), cls:'blue', sub:'nominálně'},
+    {l:'Reálná hodnota', v:fmtCZK(main.endReal), cls:'pos', sub:'v dnešní kupní síle'},
+    {l:'Ztráta kupní síly', v:fmtCZK(purchasingLoss), cls:'neg', sub:'nominál − reálně'},
+    {l:'Celkem vloženo', v:fmtCZK(invested), cls:'', sub:main.totalWithdrawn>0?('vybráno '+fmtCZK(main.totalWithdrawn)):'bez výběrů'},
+    {l:'Nominální výnos', v:fmtCZK(nominalProfit), cls:nominalProfit>=0?'pos':'neg', sub:'zisk nad vklady'},
+    {l:'Reálné VVP (IRR)', v:isNaN(main.realIrr)?'—':fmtPct(main.realIrr*100), cls:main.realIrr>=0?'pos':'neg', sub:'nom. '+(isNaN(main.irr)?'—':fmtPct(main.irr*100))}
+  ];
+  document.getElementById('metrics').innerHTML = metrics.map(m=>
+    `<div class="metric"><div class="l">${m.l}</div><div class="v ${m.cls}">${m.v}</div><div class="sub">${m.sub}</div></div>`).join('');
+
+  const xLabels = main.rows.map(r=>r.year);
+  const nominalSeries = main.rows.map(r=>r.balance);
+  const realSeries = main.rows.map(r=>r.realBalance);
+  let running=state.initial; const netSeries=[];
+  main.rows.forEach(r=>{ running += r.contrib - r.withdrawal; netSeries.push(running); });
+  document.getElementById('growthChart').innerHTML = lineChart([
+    {name:'Nominální', data:nominalSeries, color:'var(--blue)', area:true, width:2.6},
+    {name:'Reálná', data:realSeries, color:'var(--green)', width:2.6},
+    {name:'Vloženo netto', data:netSeries, color:'var(--ink-faint)', width:1.8, dash:'5 4'}
+  ], xLabels);
+  const infl0 = main.cpiIndex;
+  document.getElementById('growthNote').innerHTML =
+    `Za ${N} let ceny vzrostou ${(infl0*100-100).toLocaleString('cs-CZ',{maximumFractionDigits:0})} % (kumulativně). Reálná hodnota = nominální ÷ ${infl0.toLocaleString('cs-CZ',{maximumFractionDigits:2})}.`;
+
+  const compareTypes=[
+    {key:'fix', label:'Fixní', color:'var(--blue)'},
+    {key:'infl', label:'Proti-inflační', color:'var(--red)'},
+    {key:'flexi', label:'Flexi', color:'var(--gold)'},
+    {key:'savings', label:'Spořicí účet', color:'var(--ink-faint)'}
+  ];
+  const compareItems = compareTypes.map(t=>({label:t.label, value:simulate(t.key).endReal, color:t.color}));
+  document.getElementById('compareChart').innerHTML = barChart(compareItems);
+
+  const tbody = document.querySelector('#yearTable tbody');
+  tbody.innerHTML = main.rows.map(r=>`<tr>
+    <td>${r.year}</td>
+    <td>${r.contrib?fmtNum(r.contrib):'—'}</td>
+    <td class="${r.withdrawal?'neg':''}">${r.withdrawal?('−'+fmtNum(r.withdrawal)):'—'}</td>
+    <td>${fmtPct(r.rate,2)}</td>
+    <td class="pos">${fmtNum(r.interest)}</td>
+    <td>${fmtNum(r.balance)}</td>
+    <td>${fmtNum(r.realBalance)}</td>
+    <td>${fmtPct((r.cpiIndex*100-100),1)}</td>
+  </tr>`).join('');
+}
+
+/* ---- inflation section ---- */
+function renderInflation(){
+  document.getElementById('inflChart').innerHTML = inflBarChart();
+  updateErosion();
+}
+function updateErosion(){
+  const yrs = +document.getElementById('eroYears').value;
+  document.getElementById('eroYearsOut').textContent = yrs+' let';
+  const rate=0.0312;
+  const factor=Math.pow(1+rate,yrs);
+  const remain=100000/factor;
+  const lostPct=(1-1/factor)*100;
+  document.getElementById('eroText').innerHTML =
+    `Za ${yrs} let při ⌀ 3,12 % zbyde z <b>100 000 Kč</b> kupní síla jen <b>${fmtCZK(remain)}</b> — ztráta <b>${lostPct.toLocaleString('cs-CZ',{maximumFractionDigits:0})} %</b>.`;
+}
+
+/* ---- withdrawals UI ---- */
+function renderWithdrawals(){
+  const list=document.getElementById('wdList');
+  list.innerHTML = state.withdrawals.map((w,i)=>`
+    <div class="wd-row">
+      <input type="number" min="1" max="${state.years}" value="${w.year}" data-i="${i}" data-k="year" placeholder="rok" aria-label="Rok výběru">
+      <input type="number" min="0" step="1000" value="${w.amount}" data-i="${i}" data-k="amount" placeholder="Kč" aria-label="Částka výběru v Kč">
+      <button data-del="${i}" title="Odebrat" aria-label="Odebrat výběr">×</button>
+    </div>`).join('');
+  list.querySelectorAll('input').forEach(inp=>inp.addEventListener('input',e=>{
+    const i=+e.target.dataset.i, k=e.target.dataset.k;
+    state.withdrawals[i][k]= k==='year'?Math.max(1,Math.min(state.years,+e.target.value||1)):Math.max(0,+e.target.value||0);
+    render();
+  }));
+  list.querySelectorAll('button[data-del]').forEach(b=>b.addEventListener('click',e=>{
+    state.withdrawals.splice(+e.target.dataset.del,1); renderWithdrawals(); render();
+  }));
+}
+
+/* ---- wire up ---- */
+function bind(){
+  document.getElementById('typeSeg').addEventListener('click',e=>{
+    const b=e.target.closest('button'); if(!b)return;
+    state.type=b.dataset.type;
+    document.querySelectorAll('#typeSeg button').forEach(x=>x.classList.toggle('active',x===b));
+    document.getElementById('typeHint').textContent=TYPE_HINTS[state.type];
+    document.getElementById('savingsField').style.display = state.type==='savings'?'block':'none';
+    document.getElementById('flexiField').style.display = state.type==='flexi'?'block':'none';
+    render();
+  });
+  document.getElementById('freqSeg').addEventListener('click',e=>{
+    const b=e.target.closest('button'); if(!b)return;
+    state.freq=b.dataset.freq;
+    document.querySelectorAll('#freqSeg button').forEach(x=>x.classList.toggle('active',x===b));
+    render();
+  });
+  document.getElementById('initial').addEventListener('input',e=>{ state.initial=Math.max(0,+e.target.value||0); render(); });
+  document.getElementById('contrib').addEventListener('input',e=>{ state.contrib=Math.max(0,+e.target.value||0); render(); });
+  document.getElementById('years').addEventListener('input',e=>{
+    state.years=+e.target.value; document.getElementById('yearsOut').textContent=state.years+' let';
+    state.withdrawals=state.withdrawals.filter(w=>w.year<=state.years); renderWithdrawals(); render();
+  });
+  document.getElementById('inflMode').addEventListener('change',e=>{
+    state.inflMode=e.target.value;
+    document.getElementById('inflCustom').style.display = state.inflMode==='custom'?'block':'none';
+    render();
+  });
+  document.getElementById('inflCustom').addEventListener('input',e=>{ state.inflCustom=+e.target.value||0; render(); });
+  document.getElementById('savingsRate').addEventListener('input',e=>{ state.savingsRate=+e.target.value||0; render(); });
+  document.getElementById('flexiRate').addEventListener('input',e=>{ state.flexiRate=+e.target.value||0; render(); });
+  document.getElementById('addWd').addEventListener('click',()=>{
+    const yr=Math.min(state.years, Math.max(1, Math.ceil(state.years/2)));
+    state.withdrawals.push({year:yr, amount:50000}); renderWithdrawals(); render();
+  });
+  document.getElementById('eroYears').addEventListener('input',updateErosion);
+
+  const toggle=document.getElementById('themeToggle');
+  const saved=localStorage.getItem('drb-theme');
+  if(saved) document.documentElement.setAttribute('data-theme',saved);
+  toggle.addEventListener('click',()=>{
+    const cur=document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark';
+    document.documentElement.setAttribute('data-theme',cur);
+    localStorage.setItem('drb-theme',cur);
+    render(); renderInflation();
+  });
+}
+
+bind();
+renderWithdrawals();
+render();
+renderInflation();
+</script>
+</body>
+</html>
